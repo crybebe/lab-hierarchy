@@ -1,0 +1,15 @@
+@startuml
+participant Main
+participant EmployeeFactory
+participant Developer
+participant Employee
+Main -> EmployeeFactory : create(DEVELOPER, "Олена", 50000, 10)
+EmployeeFactory -> EmployeeFactory : switch(type)
+EmployeeFactory -> Developer : new Developer(name, base, extra)
+Developer -> Employee : super(name, baseSalary)
+Employee -> Employee : validate name / baseSalary
+Employee --> Developer
+Developer -> Developer : validate overtimeHours >= 0
+Developer --> EmployeeFactory : Developer
+EmployeeFactory --> Main : Employee
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+interface Payable <<interface>> {
+  +monthlyPay(): double
+  +annualPay(): double  <<default>>
+}
+abstract class Employee {
+  -name: String
+  -baseSalary: double
+  +getName(): String
+  +getBaseSalary(): double
+  {abstract} +role(): String
+  {final} +payslip(): String
+  +toString(): String
+}
+class Developer { -overtimeHours: double ; +role() ; +monthlyPay() }
+class Manager   { -teamSize: int ; +role() ; +monthlyPay() }
+class Intern    { -internshipMonths: int ; +role() ; +monthlyPay() ; +annualPay() <<override>> }
+enum EmployeeType { DEVELOPER ; MANAGER ; INTERN ; +parse(text) }
+class EmployeeFactory <<factory>> {
+  +create(type, name, base, extra): Employee
+  +createFromLine(line): Employee
+}
+class Payroll <<utility>> {
+  +totalMonthly(items): double
+  +totalAnnual(items): double
+  +highestPaid(list): Optional
+}
+Payable <|.. Employee
+Employee <|-- Developer
+Employee <|-- Manager
+Employee <|-- Intern
+EmployeeFactory ..> Employee : creates
+EmployeeFactory ..> EmployeeType : uses
+Payroll ..> Payable : uses
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+participant Main
+participant Payroll
+participant Developer
+participant Manager
+participant Intern
+Main -> Payroll : totalAnnual(staff)
+loop для кожного e у staff
+  Payroll -> Developer : annualPay()
+  Developer -> Developer : default: monthlyPay() * 12
+  Developer --> Payroll
+  Payroll -> Manager : annualPay()
+  Manager -> Manager : default: monthlyPay() * 12
+  Manager --> Payroll
+  Payroll -> Intern : annualPay()
+  Intern -> Intern : override: monthlyPay() * months
+  Intern --> Payroll
+end
+Payroll --> Main : сума
+@enduml
